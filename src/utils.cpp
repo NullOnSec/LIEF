@@ -92,12 +92,13 @@ bool is_extended() {
   return lief_extended;
 }
 
-#if !defined(LIEF_EXTENDED)
+//#if !defined(LIEF_EXTENDED)
+/* On MSVC apparently, this causes some symbols to be missing and linking fails */
 result<std::string> demangle(const std::string&/*mangled*/) {
   logging::needs_lief_extended();
   return make_error_code(lief_errors::require_extended_version);
 }
-#endif
+//#endif
 
 #if !defined(LIEF_EXTENDED)
 std::string extended_version_info() {
